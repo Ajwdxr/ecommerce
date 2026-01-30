@@ -1,0 +1,26 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Redirect empty requests to public/
+    RewriteRule ^$ public/ [L]
+    
+    # Redirect all other requests to public/ if they don't already start with public/
+    RewriteCond %{REQUEST_URI} !^/ecommerce/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# Deny access to sensitive files
+<Files ".env">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+<Files ".env.example">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+# Deny access to internal folders
+<IfModule mod_rewrite.c>
+    RewriteRule ^(app|config|database|routes|vendor|storage)/ - [F,L]
+</IfModule>

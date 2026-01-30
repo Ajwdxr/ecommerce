@@ -1,0 +1,26 @@
+-- Create products table
+CREATE TABLE IF NOT EXISTS products (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    slug VARCHAR(255) NOT NULL UNIQUE,
+    description TEXT,
+    short_description VARCHAR(500),
+    price DECIMAL(10,2) NOT NULL,
+    sale_price DECIMAL(10,2),
+    cost_price DECIMAL(10,2),
+    stock INT DEFAULT 0,
+    sku VARCHAR(50) UNIQUE,
+    category_id INT,
+    status ENUM('active', 'draft', 'out_of_stock') DEFAULT 'draft',
+    weight DECIMAL(8,2),
+    is_featured BOOLEAN DEFAULT FALSE,
+    views INT DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE SET NULL,
+    INDEX idx_slug (slug),
+    INDEX idx_category (category_id),
+    INDEX idx_status (status),
+    INDEX idx_featured (is_featured),
+    INDEX idx_price (price)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
